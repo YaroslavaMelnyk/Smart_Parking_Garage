@@ -1,0 +1,812 @@
+[
+    {
+        "id": "7bad48b3a1a9213b",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3a6292d480472879",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "d444f8673ed19052",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "\\n",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "955c69da0faa98cf",
+        "type": "ui_tab",
+        "name": "Smart Parking",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "a814b7201828a51b",
+        "type": "ui_group",
+        "name": "Parking",
+        "tab": "955c69da0faa98cf",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "9d098e7c40ea996c",
+        "type": "ui_group",
+        "name": "Parking log",
+        "tab": "30327727950b30f4",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "efe72d314d75ee86",
+        "type": "ui_group",
+        "name": "Light",
+        "tab": "955c69da0faa98cf",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "9437bd0d74875f25",
+        "type": "ui_tab",
+        "name": "Settings",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "573e6b56ffc59c9b",
+        "type": "ui_group",
+        "name": "Settings",
+        "tab": "9437bd0d74875f25",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b98c26fcbedc0b84",
+        "type": "ui_tab",
+        "name": "Statistics",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5da9ba8bafdd1363",
+        "type": "ui_group",
+        "name": "Live stats",
+        "tab": "30327727950b30f4",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "30327727950b30f4",
+        "type": "ui_tab",
+        "name": "Statistics",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "50ff6fd89ab67c21",
+        "type": "serial in",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "serial": "d444f8673ed19052",
+        "x": 570,
+        "y": 280,
+        "wires": [
+            [
+                "c3b49c67371ffe95"
+            ]
+        ]
+    },
+    {
+        "id": "e575356b7796bea6",
+        "type": "debug",
+        "z": "7bad48b3a1a9213b",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "c3b49c67371ffe95",
+        "type": "function",
+        "z": "7bad48b3a1a9213b",
+        "name": "Parse & validate",
+        "func": "// Check every message from the Arduino with a regular expression (regex).\n// Expected format: D:<distance cm>;L:<light 0-1023>;B:<0 or 1>\n// Example:         D:12.4;L:512;B:0\nconst pattern = /^D:(\\d{1,3}\\.\\d);L:(\\d{1,4});B:([01])$/;\n\nconst text = String(msg.payload).trim();      // remove the invisible \\r at the end\nconst match = text.match(pattern);\n\n// count good and bad messages, show it under the node\nlet good = context.get('good') || 0;\nlet bad = context.get('bad') || 0;\n\nif (!match || parseInt(match[2]) > 1023) {\n    bad++;\n    context.set('bad', bad);\n    node.status({ fill: 'red', shape: 'ring', text: 'valid: ' + good + ' | rejected: ' + bad });\n    return null;                               // malformed message: ignore it\n}\ngood++;\ncontext.set('good', good);\nnode.status({ fill: 'green', shape: 'dot', text: 'valid: ' + good + ' | rejected: ' + bad });\n\n// convert the text pieces into numbers\nconst distance = parseFloat(match[1]);         // cm\nconst lightRaw = parseInt(match[2]);           // 0..1023 from the 10-bit ADC\nconst lightPercent = Math.round(lightRaw / 1023 * 100);   // 0..100 %\nconst barrierOpen = match[3] === '1';\n\nreturn [\n    { payload: distance, topic: 'Distance' },          // output 1: distance\n    { payload: lightRaw, topic: 'Light raw' },         // output 2: raw light value\n    { payload: lightPercent, topic: 'Light %' },       // output 3: light in percent\n    { payload: barrierOpen ? 'OPEN' : 'CLOSED' }       // output 4: barrier state\n];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 280,
+        "wires": [
+            [
+                "e575356b7796bea6",
+                "4b872fb1eaf9527e",
+                "b0e21ef59fa74f6d",
+                "3635c7e5768a6bf7",
+                "0336303e06b04c0d",
+                "d2d4c6bab33c9bf3"
+            ],
+            [
+                "ff79e915c444fcf9"
+            ],
+            [
+                "6ea560aa43ae85b7",
+                "04e4e10aab492ac8"
+            ],
+            [
+                "e272392e8c7a85d3"
+            ]
+        ]
+    },
+    {
+        "id": "4b872fb1eaf9527e",
+        "type": "ui_gauge",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "group": "a814b7201828a51b",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Distance",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "30",
+        "colors": [
+            "#b30000",
+            "#e6e600",
+            "#0ba300"
+        ],
+        "seg1": "8",
+        "seg2": "15",
+        "diff": false,
+        "className": "",
+        "x": 1100,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "b0e21ef59fa74f6d",
+        "type": "ui_chart",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "group": "a814b7201828a51b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Distance over time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "50",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1130,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4e646db530c5a618",
+        "type": "ui_button",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "group": "a814b7201828a51b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Open/Close barrier",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "T",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 330,
+        "y": 340,
+        "wires": [
+            [
+                "9f2ea4dc01f2fab9"
+            ]
+        ]
+    },
+    {
+        "id": "9f2ea4dc01f2fab9",
+        "type": "serial out",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "serial": "d444f8673ed19052",
+        "x": 570,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "3635c7e5768a6bf7",
+        "type": "function",
+        "z": "7bad48b3a1a9213b",
+        "name": "Parking detector",
+        "func": "// Parking detector: turns the stream of distances into finished parking attempts\nconst EMPTY_CM = 25;                              // further than this = garage is empty\nconst PERFECT_MIN = 4;                            // perfect zone starts at 4 cm from the wall\nconst PERFECT_MAX = flow.get('stopCm') || 8;      // ...and ends at the stop distance (Settings slider, default 8)\nconst STILL_CM = 2;                               // moving less than 2 cm = standing still\nconst PARKED_MS = 2000;                           // standing still for 2 seconds = parked\nconst H = 1.5;                                    // ignore wobbles smaller than 1.5 cm\n\nconst d = msg.payload;\nconst now = Date.now();\nlet s = context.get('s') || { state: 'EMPTY', out: 0 };\nconst inside = d > 0 && d <= EMPTY_CM;\n\n// count readings outside the garage (3 in a row = car really left)\ns.out = inside ? 0 : (s.out || 0) + 1;\nconst left = s.out >= 3;\n\nif (s.state === 'EMPTY') {\n    if (inside) {\n        // a car enters: start a new parking attempt\n        s = { state: 'PARKING', out: 0, start: now, ref: d, stillSince: now,\n              closest: d, dir: 0, extreme: d, corrections: 0 };\n        node.status({ fill: 'yellow', shape: 'dot', text: 'car entering' });\n    }\n} else if (s.state === 'PARKING') {\n    if (left) {\n        s = { state: 'EMPTY', out: 0 };\n        node.status({ fill: 'grey', shape: 'ring', text: 'empty' });\n    } else if (inside) {\n        if (d < s.closest) s.closest = d;\n\n        // count direction changes (forward <-> backward) = corrections\n        if (s.dir === 0) {\n            if (d < s.extreme - H) { s.dir = -1; s.extreme = d; }\n            else if (d > s.extreme + H) { s.dir = 1; s.extreme = d; }\n        } else if (s.dir === -1) {\n            if (d < s.extreme) s.extreme = d;\n            else if (d > s.extreme + H) { s.dir = 1; s.extreme = d; s.corrections++; }\n        } else {\n            if (d > s.extreme) s.extreme = d;\n            else if (d < s.extreme - H) { s.dir = -1; s.extreme = d; s.corrections++; }\n        }\n\n        // is the car standing still?\n        if (Math.abs(d - s.ref) > STILL_CM) { s.ref = d; s.stillSince = now; }\n\n        if (now - s.stillSince >= PARKED_MS) {\n            // the car is parked: evaluate the result\n            let result;\n            if (d < PERFECT_MIN) result = 'TOO CLOSE';\n            else if (d <= PERFECT_MAX) result = 'PERFECT';\n            else result = 'TOO FAR';\n\n            const seconds = ((now - s.start - PARKED_MS) / 1000).toFixed(1);\n\n            let stats = flow.get('stats') || { total: 0, perfect: 0 };\n            stats.total++;\n            if (result === 'PERFECT') stats.perfect++;\n            flow.set('stats', stats);\n\n            s.state = 'PARKED';\n            s.parkedAt = d;\n            context.set('s', s);\n            node.status({ fill: 'green', shape: 'dot', text: result });\n\n            const last = '#' + stats.total + ': ' + result + ' | ' + d.toFixed(1) +\n                         ' cm from wall | ' + seconds + ' s | ' + s.corrections + ' corrections';\n            const statText = 'Parkings: ' + stats.total + ' | Perfect: ' + stats.perfect +\n                             ' (' + Math.round(100 * stats.perfect / stats.total) + '%)';\n            const csv = [stats.total, new Date().toLocaleTimeString(), d.toFixed(1),\n                         s.closest.toFixed(1), seconds, s.corrections, result].join(',');\n\n            return [{ payload: last }, { payload: statText }, { payload: csv }];\n        }\n    }\n} else if (s.state === 'PARKED') {\n    if (left) {\n        s = { state: 'EMPTY', out: 0 };\n        node.status({ fill: 'grey', shape: 'ring', text: 'empty' });\n    } else if (inside && Math.abs(d - s.parkedAt) > 3) {\n        // the parked car moved again: start a new attempt\n        s = { state: 'PARKING', out: 0, start: now, ref: d, stillSince: now,\n              closest: d, dir: 0, extreme: d, corrections: 0 };\n        node.status({ fill: 'yellow', shape: 'dot', text: 'car entering' });\n    }\n}\n\ncontext.set('s', s);\nreturn null;   // nothing to send this time",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 320,
+        "wires": [
+            [
+                "d55fa052b1b83fd4"
+            ],
+            [
+                "18b54da45e088465"
+            ],
+            [
+                "6b9f14736a0eced8"
+            ]
+        ]
+    },
+    {
+        "id": "d55fa052b1b83fd4",
+        "type": "ui_text",
+        "z": "7bad48b3a1a9213b",
+        "group": "9d098e7c40ea996c",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Last Parking",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1410,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "18b54da45e088465",
+        "type": "ui_text",
+        "z": "7bad48b3a1a9213b",
+        "group": "9d098e7c40ea996c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Statistics",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1400,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "6b9f14736a0eced8",
+        "type": "file",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "filename": "C:\\Users\\Yaroslava\\OneDrive - Thomas More\\Desktop\\parking_log.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 1590,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6ea560aa43ae85b7",
+        "type": "ui_gauge",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "group": "efe72d314d75ee86",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Light",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "0",
+        "seg2": "100",
+        "diff": false,
+        "className": "",
+        "x": 810,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "04e4e10aab492ac8",
+        "type": "ui_chart",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "group": "efe72d314d75ee86",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "Light over time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "100",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 840,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ff79e915c444fcf9",
+        "type": "ui_text",
+        "z": "7bad48b3a1a9213b",
+        "group": "efe72d314d75ee86",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Raw value",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 830,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "e272392e8c7a85d3",
+        "type": "ui_text",
+        "z": "7bad48b3a1a9213b",
+        "group": "a814b7201828a51b",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Barrier",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 810,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "0336303e06b04c0d",
+        "type": "function",
+        "z": "7bad48b3a1a9213b",
+        "name": "Alerts",
+        "func": "// Alerts: show a pop-up when a threshold is crossed.\n// The pop-up appears once when the value crosses the limit, not on every message.\nconst TOO_CLOSE_CM = 4;      // closer than this = too close\nconst DARK_PERCENT = 20;     // less light than this = too dark\n\nlet state = context.get('state') || { tooClose: false, dark: false };\nlet alert = null;\n\nif (msg.topic === 'Distance') {\n    const isTooClose = msg.payload > 0 && msg.payload < TOO_CLOSE_CM;\n    if (isTooClose && !state.tooClose) {\n        alert = 'TOO CLOSE! Stop the car (' + msg.payload + ' cm)';\n        // count how often this happened (used later in the statistics)\n        flow.set('tooCloseCount', (flow.get('tooCloseCount') || 0) + 1);\n    }\n    state.tooClose = isTooClose;\n}\n\nif (msg.topic === 'Light %') {\n    const isDark = msg.payload < DARK_PERCENT;\n    if (isDark && !state.dark) {\n        alert = 'Garage is dark (' + msg.payload + ' %) - turn on the lights';\n    }\n    state.dark = isDark;\n}\n\ncontext.set('state', state);\nif (alert === null) return null;\nreturn { payload: alert, topic: 'Smart Parking alert' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1090,
+        "y": 420,
+        "wires": [
+            [
+                "66fe37e4c022f366"
+            ]
+        ]
+    },
+    {
+        "id": "66fe37e4c022f366",
+        "type": "ui_toast",
+        "z": "7bad48b3a1a9213b",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "",
+        "x": 1290,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "eaaca3864d4c7778",
+        "type": "function",
+        "z": "7bad48b3a1a9213b",
+        "name": "Format comand",
+        "func": "// Turn a dashboard control into a command for the Arduino.\n// Commands always look like  LETTER:VALUE  (see the Arduino code).\nif (msg.topic === 'stop') {\n    flow.set('stopCm', msg.payload);          // remember it for the Parking detector\n    msg.payload = 'S:' + msg.payload;          // e.g. S:8\n} else if (msg.topic === 'warn') {\n    flow.set('warnCm', msg.payload);\n    msg.payload = 'W:' + msg.payload;          // e.g. W:15\n} else if (msg.topic === 'mute') {\n    msg.payload = msg.payload ? 'M:1' : 'M:0'; // switch on = mute\n} else {\n    return null;                               // unknown control: send nothing\n}\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 420,
+        "wires": [
+            [
+                "9f2ea4dc01f2fab9"
+            ]
+        ]
+    },
+    {
+        "id": "05af168cb2eb065a",
+        "type": "ui_slider",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "label": "Stop distance",
+        "tooltip": "",
+        "group": "573e6b56ffc59c9b",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "stop",
+        "topicType": "str",
+        "min": "4",
+        "max": "14",
+        "step": 1,
+        "className": "",
+        "x": 140,
+        "y": 520,
+        "wires": [
+            [
+                "eaaca3864d4c7778"
+            ]
+        ]
+    },
+    {
+        "id": "a958b1295c5c1711",
+        "type": "ui_slider",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "label": "Warning distance",
+        "tooltip": "",
+        "group": "573e6b56ffc59c9b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "warn",
+        "topicType": "msg",
+        "min": "15",
+        "max": "25",
+        "step": 1,
+        "className": "",
+        "x": 150,
+        "y": 480,
+        "wires": [
+            [
+                "eaaca3864d4c7778"
+            ]
+        ]
+    },
+    {
+        "id": "d51cef162e7c895a",
+        "type": "ui_switch",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "label": "Mute buzzer",
+        "tooltip": "",
+        "group": "573e6b56ffc59c9b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "mute",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 130,
+        "y": 560,
+        "wires": [
+            [
+                "eaaca3864d4c7778"
+            ]
+        ]
+    },
+    {
+        "id": "d2d4c6bab33c9bf3",
+        "type": "function",
+        "z": "7bad48b3a1a9213b",
+        "name": "Live stats",
+        "func": "// Live statistics while a car is in the garage (distance between 0 and 25 cm)\nconst N = 20;              // moving average over the last 20 readings (about 4 seconds)\nconst IN_GARAGE_CM = 25;   // further than this = no car in the garage\nconst empty = { history: [], min: null, minTime: '-', max: null, maxTime: '-' };\n\nlet s = flow.get('liveStats') || empty;\n\n// Reset button: clear everything\nif (msg.topic === 'reset') {\n    flow.set('liveStats', { history: [], min: null, minTime: '-', max: null, maxTime: '-' });\n    flow.set('tooCloseCount', 0);\n    flow.set('stats', { total: 0, perfect: 0 });\n    msg.payload = { avg: '-', trend: 'stable', min: '-', max: '-', tooClose: 0 };\n    return msg;\n}\n\nconst d = msg.payload;\nif (d <= 0 || d > IN_GARAGE_CM) return null;   // no car in the garage: skip\n\n// keep only the last N readings\ns.history.push(d);\nif (s.history.length > N) s.history.shift();\n\n// minimum and maximum with the time they happened\nconst time = new Date().toLocaleTimeString();\nif (s.min === null || d < s.min) { s.min = d; s.minTime = time; }\nif (s.max === null || d > s.max) { s.max = d; s.maxTime = time; }\n\n// moving average\nconst avg = s.history.reduce((a, b) => a + b, 0) / s.history.length;\n\n// trend: compare the newest 5 readings with the 5 before them\nlet trend = 'stable';\nif (s.history.length >= 10) {\n    const recent = s.history.slice(-5).reduce((a, b) => a + b, 0) / 5;\n    const before = s.history.slice(-10, -5).reduce((a, b) => a + b, 0) / 5;\n    if (recent < before - 1) trend = 'approaching';        // distance is getting smaller\n    else if (recent > before + 1) trend = 'moving away';   // distance is getting bigger\n}\n\nflow.set('liveStats', s);\nmsg.payload = {\n    avg: avg.toFixed(1),\n    trend: trend,\n    min: s.min.toFixed(1) + ' cm at ' + s.minTime,\n    max: s.max.toFixed(1) + ' cm at ' + s.maxTime,\n    tooClose: flow.get('tooCloseCount') || 0\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 80,
+        "wires": [
+            [
+                "df1afa6d2862eaa5",
+                "e91619502fbcc2b8"
+            ]
+        ]
+    },
+    {
+        "id": "e91619502fbcc2b8",
+        "type": "ui_button",
+        "z": "7bad48b3a1a9213b",
+        "name": "",
+        "group": "5da9ba8bafdd1363",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 1330,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "df1afa6d2862eaa5",
+        "type": "ui_template",
+        "z": "7bad48b3a1a9213b",
+        "group": "5da9ba8bafdd1363",
+        "name": "Stats cards",
+        "order": 0,
+        "width": "6",
+        "height": "8",
+        "format": "<!-- Custom statistics cards: own HTML + CSS -->\n<style>\n    .stats-grid {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 10px;\n        padding: 4px;\n    }\n\n    .stat-card {\n        background: #1f2a44;\n        color: #ffffff;\n        border-radius: 12px;\n        padding: 12px;\n        text-align: center;\n    }\n\n    .stat-label {\n        font-size: 12px;\n        opacity: 0.75;\n    }\n\n    .stat-value {\n        font-size: 20px;\n        font-weight: bold;\n        margin-top: 6px;\n    }\n\n    .stat-small {\n        font-size: 14px;\n    }\n\n    .trend-approaching {\n        color: #ffc800;\n    }\n\n    .trend-away {\n        color: #5cd65c;\n    }\n\n    .trend-stable {\n        color: #9ecbff;\n    }\n\n    .alarm {\n        color: #ff6b6b;\n    }\n</style>\n\n<div class=\"stats-grid\">\n    <div class=\"stat-card\">\n        <div class=\"stat-label\">Moving average (last 20)</div>\n        <div class=\"stat-value\">{{msg.payload.avg}} cm</div>\n    </div>\n    <div class=\"stat-card\">\n        <div class=\"stat-label\">Trend</div>\n        <div class=\"stat-value\">\n            <span ng-if=\"msg.payload.trend == 'approaching'\" class=\"trend-approaching\">&#8595; approaching</span>\n            <span ng-if=\"msg.payload.trend == 'moving away'\" class=\"trend-away\">&#8593; moving away</span>\n            <span ng-if=\"msg.payload.trend == 'stable'\" class=\"trend-stable\">&#8594; stable</span>\n        </div>\n    </div>\n    <div class=\"stat-card\">\n        <div class=\"stat-label\">Closest distance</div>\n        <div class=\"stat-value stat-small\">{{msg.payload.min}}</div>\n    </div>\n    <div class=\"stat-card\">\n        <div class=\"stat-label\">Furthest distance</div>\n        <div class=\"stat-value stat-small\">{{msg.payload.max}}</div>\n    </div>\n    <div class=\"stat-card\">\n        <div class=\"stat-label\">\"Too close\" events</div>\n        <div class=\"stat-value alarm\">{{msg.payload.tooClose}}</div>\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1350,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dd2cb988003a4f54",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]
