@@ -101,7 +101,7 @@ You need node-red-node-serialport and node-red-dashboard.
 
 1. parking_tier2.ino - final Arduino code
 2. parking_final.ino - my first version (with delay())
-3. tests - small programs to test every part
+3. test_1 to test_6 - small programs to test every part separately
 4. flows.json - Node-RED flow
 
 ## Sources / AI
