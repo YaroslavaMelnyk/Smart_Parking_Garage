@@ -44,8 +44,8 @@ D is the distance in cm, L is the light value and B is the barrier - 1 open, 0 c
 Node-RED sends commands back to the Arduino. Every command ends with \n:
 
 1. T - open / close the barrier
-2. S:8 - stop distance (red zone) 8 cm
-3. W:15 - warning distance (yellow zone) 15 cm
+2. S:6 - stop distance (red zone) 8 cm
+3. W:9 - warning distance (yellow zone) 15 cm
 4. M:1 - buzzer off
 5. M:0 - buzzer on
 
@@ -67,10 +67,10 @@ The final code is parking_tier2.ino. I use millis() instead of delay() so the Ar
 
 The zones:
 
-1. more than 25 cm - no car, green, no sound
-2. 15 to 25 cm - green, beep every 600 ms
-3. 8 to 15 cm - yellow, beep every 250 ms
-4. 4 to 8 cm - red, beep every 100 ms
+1. more than 11 cm - no car, green, no sound
+2. 9 to 11 cm - green, beep every 600 ms
+3. 6 to 9 cm - yellow, beep every 250 ms
+4. 4 to 6 cm - red, beep every 100 ms
 5. less than 4 cm - red, sound all the time
 
 ## Dashboard
