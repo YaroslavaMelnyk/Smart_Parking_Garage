@@ -16,8 +16,7 @@ This is a parking helper for a garage. When a car drives in the sensors measure 
 2. yellow LED and faster beeps - slow down
 3. red LED and very fast beeps - stop
 
-At the entrance there is a barrier (servo motor). You can open and close it with the IR remote or with a button on the dashboard. There is also a light sensor in the garage.
-
+At the entrance there is a barrier (servo motor). You can open and close it with the IR remote or with a button on the dashboard. There is also a light sensor outside the garage. It shows if there is a day or night outside.
 Everything is sent to Node-RED. On the dashboard you can see the values and statistics and you can also change some settings of the Arduino.
 
 ## Components
