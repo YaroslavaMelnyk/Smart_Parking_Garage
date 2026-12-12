@@ -32,12 +32,12 @@ const int LIGHT_PIN  = A0;
 
 // ----- Fixed settings -----
 const int OPEN_BUTTON   = 0x40;   // the >|| button on the remote
-const int EMPTY_CM      = 25;     // further than this = garage is empty
+const int EMPTY_CM      = 11;     // further than this = garage is empty
 const int TOO_CLOSE_CM  = 4;      // closer than this = continuous beep
 
 // ----- Settings that Node-RED can change -----
-int stopCm  = 8;                  // red zone starts here
-int warnCm  = 15;                 // yellow zone starts here
+int stopCm  = 6;                  // red zone starts here
+int warnCm  = 9;                 // yellow zone starts here
 bool muted  = false;              // buzzer on / off
 
 // ----- Timing (millis instead of delay) -----
