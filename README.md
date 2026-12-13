@@ -119,3 +119,7 @@ What was difficult: the hardware. I often didn't know in which hole a wire or a 
 What I learned: everything here was new for me. I never worked with Arduino or Node-RED before.
 
 Next time: I would make the garage with LEGO and not with cardboard. I think it would look much better.
+
+
+## Demo Video
+https://drive.google.com/file/d/1K6SlZ-gD3DIttw1I5qbJRqgP3t2RaT8o/view?usp=sharing
