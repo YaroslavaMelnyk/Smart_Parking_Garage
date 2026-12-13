@@ -144,17 +144,6 @@
         "className": ""
     },
     {
-        "id": "9d098e7c40ea996c",
-        "type": "ui_group",
-        "name": "Parking log",
-        "tab": "30327727950b30f4",
-        "order": 2,
-        "disp": true,
-        "width": 6,
-        "collapse": false,
-        "className": ""
-    },
-    {
         "id": "efe72d314d75ee86",
         "type": "ui_group",
         "name": "Light",
@@ -193,6 +182,25 @@
         "hidden": false
     },
     {
+        "id": "30327727950b30f4",
+        "type": "ui_tab",
+        "name": "Statistics",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "9d098e7c40ea996c",
+        "type": "ui_group",
+        "name": "Parking log",
+        "tab": "30327727950b30f4",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "5da9ba8bafdd1363",
         "type": "ui_group",
         "name": "Live stats",
@@ -202,14 +210,6 @@
         "width": 6,
         "collapse": false,
         "className": ""
-    },
-    {
-        "id": "30327727950b30f4",
-        "type": "ui_tab",
-        "name": "Statistics",
-        "icon": "dashboard",
-        "disabled": false,
-        "hidden": false
     },
     {
         "id": "50ff6fd89ab67c21",
@@ -301,7 +301,7 @@
         "diff": false,
         "className": "",
         "x": 1100,
-        "y": 180,
+        "y": 200,
         "wires": []
     },
     {
@@ -343,7 +343,7 @@
         "useDifferentColor": false,
         "className": "",
         "x": 1130,
-        "y": 240,
+        "y": 260,
         "wires": [
             []
         ]
@@ -391,7 +391,7 @@
         "type": "function",
         "z": "7bad48b3a1a9213b",
         "name": "Parking detector",
-        "func": "// Parking detector: turns the stream of distances into finished parking attempts\nconst EMPTY_CM = 25;                              // further than this = garage is empty\nconst PERFECT_MIN = 4;                            // perfect zone starts at 4 cm from the wall\nconst PERFECT_MAX = flow.get('stopCm') || 8;      // ...and ends at the stop distance (Settings slider, default 8)\nconst STILL_CM = 2;                               // moving less than 2 cm = standing still\nconst PARKED_MS = 2000;                           // standing still for 2 seconds = parked\nconst H = 1.5;                                    // ignore wobbles smaller than 1.5 cm\n\nconst d = msg.payload;\nconst now = Date.now();\nlet s = context.get('s') || { state: 'EMPTY', out: 0 };\nconst inside = d > 0 && d <= EMPTY_CM;\n\n// count readings outside the garage (3 in a row = car really left)\ns.out = inside ? 0 : (s.out || 0) + 1;\nconst left = s.out >= 3;\n\nif (s.state === 'EMPTY') {\n    if (inside) {\n        // a car enters: start a new parking attempt\n        s = { state: 'PARKING', out: 0, start: now, ref: d, stillSince: now,\n              closest: d, dir: 0, extreme: d, corrections: 0 };\n        node.status({ fill: 'yellow', shape: 'dot', text: 'car entering' });\n    }\n} else if (s.state === 'PARKING') {\n    if (left) {\n        s = { state: 'EMPTY', out: 0 };\n        node.status({ fill: 'grey', shape: 'ring', text: 'empty' });\n    } else if (inside) {\n        if (d < s.closest) s.closest = d;\n\n        // count direction changes (forward <-> backward) = corrections\n        if (s.dir === 0) {\n            if (d < s.extreme - H) { s.dir = -1; s.extreme = d; }\n            else if (d > s.extreme + H) { s.dir = 1; s.extreme = d; }\n        } else if (s.dir === -1) {\n            if (d < s.extreme) s.extreme = d;\n            else if (d > s.extreme + H) { s.dir = 1; s.extreme = d; s.corrections++; }\n        } else {\n            if (d > s.extreme) s.extreme = d;\n            else if (d < s.extreme - H) { s.dir = -1; s.extreme = d; s.corrections++; }\n        }\n\n        // is the car standing still?\n        if (Math.abs(d - s.ref) > STILL_CM) { s.ref = d; s.stillSince = now; }\n\n        if (now - s.stillSince >= PARKED_MS) {\n            // the car is parked: evaluate the result\n            let result;\n            if (d < PERFECT_MIN) result = 'TOO CLOSE';\n            else if (d <= PERFECT_MAX) result = 'PERFECT';\n            else result = 'TOO FAR';\n\n            const seconds = ((now - s.start - PARKED_MS) / 1000).toFixed(1);\n\n            let stats = flow.get('stats') || { total: 0, perfect: 0 };\n            stats.total++;\n            if (result === 'PERFECT') stats.perfect++;\n            flow.set('stats', stats);\n\n            s.state = 'PARKED';\n            s.parkedAt = d;\n            context.set('s', s);\n            node.status({ fill: 'green', shape: 'dot', text: result });\n\n            const last = '#' + stats.total + ': ' + result + ' | ' + d.toFixed(1) +\n                         ' cm from wall | ' + seconds + ' s | ' + s.corrections + ' corrections';\n            const statText = 'Parkings: ' + stats.total + ' | Perfect: ' + stats.perfect +\n                             ' (' + Math.round(100 * stats.perfect / stats.total) + '%)';\n            const csv = [stats.total, new Date().toLocaleTimeString(), d.toFixed(1),\n                         s.closest.toFixed(1), seconds, s.corrections, result].join(',');\n\n            return [{ payload: last }, { payload: statText }, { payload: csv }];\n        }\n    }\n} else if (s.state === 'PARKED') {\n    if (left) {\n        s = { state: 'EMPTY', out: 0 };\n        node.status({ fill: 'grey', shape: 'ring', text: 'empty' });\n    } else if (inside && Math.abs(d - s.parkedAt) > 3) {\n        // the parked car moved again: start a new attempt\n        s = { state: 'PARKING', out: 0, start: now, ref: d, stillSince: now,\n              closest: d, dir: 0, extreme: d, corrections: 0 };\n        node.status({ fill: 'yellow', shape: 'dot', text: 'car entering' });\n    }\n}\n\ncontext.set('s', s);\nreturn null;   // nothing to send this time",
+        "func": "// Parking detector: turns the stream of distances into finished parking attempts\nconst EMPTY_CM = 11;                              // further than this = garage is empty\nconst PERFECT_MIN = 4;                            // perfect zone starts at 4 cm from the wall\nconst PERFECT_MAX = flow.get('stopCm') || 6;      // ...and ends at the stop distance (Settings slider, default 8)\nconst STILL_CM = 2;                               // moving less than 2 cm = standing still\nconst PARKED_MS = 2000;                           // standing still for 2 seconds = parked\nconst H = 1.5;                                    // ignore wobbles smaller than 1.5 cm\n\nconst d = msg.payload;\nconst now = Date.now();\nlet s = context.get('s') || { state: 'EMPTY', out: 0 };\nconst inside = d > 0 && d <= EMPTY_CM;\n\n// count readings outside the garage (3 in a row = car really left)\ns.out = inside ? 0 : (s.out || 0) + 1;\nconst left = s.out >= 3;\n\nif (s.state === 'EMPTY') {\n    if (inside) {\n        // a car enters: start a new parking attempt\n        s = { state: 'PARKING', out: 0, start: now, ref: d, stillSince: now,\n              closest: d, dir: 0, extreme: d, corrections: 0 };\n        node.status({ fill: 'yellow', shape: 'dot', text: 'car entering' });\n    }\n} else if (s.state === 'PARKING') {\n    if (left) {\n        s = { state: 'EMPTY', out: 0 };\n        node.status({ fill: 'grey', shape: 'ring', text: 'empty' });\n    } else if (inside) {\n        if (d < s.closest) s.closest = d;\n\n        // count direction changes (forward <-> backward) = corrections\n        if (s.dir === 0) {\n            if (d < s.extreme - H) { s.dir = -1; s.extreme = d; }\n            else if (d > s.extreme + H) { s.dir = 1; s.extreme = d; }\n        } else if (s.dir === -1) {\n            if (d < s.extreme) s.extreme = d;\n            else if (d > s.extreme + H) { s.dir = 1; s.extreme = d; s.corrections++; }\n        } else {\n            if (d > s.extreme) s.extreme = d;\n            else if (d < s.extreme - H) { s.dir = -1; s.extreme = d; s.corrections++; }\n        }\n\n        // is the car standing still?\n        if (Math.abs(d - s.ref) > STILL_CM) { s.ref = d; s.stillSince = now; }\n\n        if (now - s.stillSince >= PARKED_MS) {\n            // the car is parked: evaluate the result\n            let result;\n            if (d < PERFECT_MIN) result = 'TOO CLOSE';\n            else if (d <= PERFECT_MAX) result = 'PERFECT';\n            else result = 'TOO FAR';\n\n            const seconds = ((now - s.start - PARKED_MS) / 1000).toFixed(1);\n\n            let stats = flow.get('stats') || { total: 0, perfect: 0 };\n            stats.total++;\n            if (result === 'PERFECT') stats.perfect++;\n            flow.set('stats', stats);\n\n            s.state = 'PARKED';\n            s.parkedAt = d;\n            context.set('s', s);\n            node.status({ fill: 'green', shape: 'dot', text: result });\n\n            const last = '#' + stats.total + ': ' + result + ' | ' + d.toFixed(1) +\n                         ' cm from wall | ' + seconds + ' s | ' + s.corrections + ' corrections';\n            const statText = 'Parkings: ' + stats.total + ' | Perfect: ' + stats.perfect +\n                             ' (' + Math.round(100 * stats.perfect / stats.total) + '%)';\n            const csv = [stats.total, new Date().toLocaleTimeString(), d.toFixed(1),\n                         s.closest.toFixed(1), seconds, s.corrections, result].join(',');\n\n            return [{ payload: last }, { payload: statText }, { payload: csv }];\n        }\n    }\n} else if (s.state === 'PARKED') {\n    if (left) {\n        s = { state: 'EMPTY', out: 0 };\n        node.status({ fill: 'grey', shape: 'ring', text: 'empty' });\n    } else if (inside && Math.abs(d - s.parkedAt) > 3) {\n        // the parked car moved again: start a new attempt\n        s = { state: 'PARKING', out: 0, start: now, ref: d, stillSince: now,\n              closest: d, dir: 0, extreme: d, corrections: 0 };\n        node.status({ fill: 'yellow', shape: 'dot', text: 'car entering' });\n    }\n}\n\ncontext.set('s', s);\nreturn null;   // nothing to send this time",
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
@@ -430,7 +430,7 @@
         "fontSize": 16,
         "color": "#000000",
         "x": 1410,
-        "y": 280,
+        "y": 260,
         "wires": []
     },
     {
@@ -451,7 +451,7 @@
         "fontSize": 16,
         "color": "#000000",
         "x": 1400,
-        "y": 320,
+        "y": 300,
         "wires": []
     },
     {
@@ -466,7 +466,7 @@
         "overwriteFile": "false",
         "encoding": "none",
         "x": 1590,
-        "y": 360,
+        "y": 340,
         "wires": [
             []
         ]
@@ -598,7 +598,7 @@
         "finalize": "",
         "libs": [],
         "x": 1090,
-        "y": 420,
+        "y": 400,
         "wires": [
             [
                 "66fe37e4c022f366"
@@ -621,7 +621,7 @@
         "topic": "",
         "name": "",
         "x": 1290,
-        "y": 420,
+        "y": 400,
         "wires": []
     },
     {
@@ -660,7 +660,7 @@
         "topic": "stop",
         "topicType": "str",
         "min": "4",
-        "max": "14",
+        "max": "7",
         "step": 1,
         "className": "",
         "x": 140,
@@ -686,8 +686,8 @@
         "outs": "end",
         "topic": "warn",
         "topicType": "msg",
-        "min": "15",
-        "max": "25",
+        "min": "8",
+        "max": "11",
         "step": 1,
         "className": "",
         "x": 150,
@@ -737,7 +737,7 @@
         "type": "function",
         "z": "7bad48b3a1a9213b",
         "name": "Live stats",
-        "func": "// Live statistics while a car is in the garage (distance between 0 and 25 cm)\nconst N = 20;              // moving average over the last 20 readings (about 4 seconds)\nconst IN_GARAGE_CM = 25;   // further than this = no car in the garage\nconst empty = { history: [], min: null, minTime: '-', max: null, maxTime: '-' };\n\nlet s = flow.get('liveStats') || empty;\n\n// Reset button: clear everything\nif (msg.topic === 'reset') {\n    flow.set('liveStats', { history: [], min: null, minTime: '-', max: null, maxTime: '-' });\n    flow.set('tooCloseCount', 0);\n    flow.set('stats', { total: 0, perfect: 0 });\n    msg.payload = { avg: '-', trend: 'stable', min: '-', max: '-', tooClose: 0 };\n    return msg;\n}\n\nconst d = msg.payload;\nif (d <= 0 || d > IN_GARAGE_CM) return null;   // no car in the garage: skip\n\n// keep only the last N readings\ns.history.push(d);\nif (s.history.length > N) s.history.shift();\n\n// minimum and maximum with the time they happened\nconst time = new Date().toLocaleTimeString();\nif (s.min === null || d < s.min) { s.min = d; s.minTime = time; }\nif (s.max === null || d > s.max) { s.max = d; s.maxTime = time; }\n\n// moving average\nconst avg = s.history.reduce((a, b) => a + b, 0) / s.history.length;\n\n// trend: compare the newest 5 readings with the 5 before them\nlet trend = 'stable';\nif (s.history.length >= 10) {\n    const recent = s.history.slice(-5).reduce((a, b) => a + b, 0) / 5;\n    const before = s.history.slice(-10, -5).reduce((a, b) => a + b, 0) / 5;\n    if (recent < before - 1) trend = 'approaching';        // distance is getting smaller\n    else if (recent > before + 1) trend = 'moving away';   // distance is getting bigger\n}\n\nflow.set('liveStats', s);\nmsg.payload = {\n    avg: avg.toFixed(1),\n    trend: trend,\n    min: s.min.toFixed(1) + ' cm at ' + s.minTime,\n    max: s.max.toFixed(1) + ' cm at ' + s.maxTime,\n    tooClose: flow.get('tooCloseCount') || 0\n};\nreturn msg;",
+        "func": "// Live statistics while a car is in the garage (distance between 0 and 25 cm)\nconst N = 20;              // moving average over the last 20 readings (about 4 seconds)\nconst IN_GARAGE_CM = 11;   // further than this = no car in the garage\nconst empty = { history: [], min: null, minTime: '-', max: null, maxTime: '-' };\n\nlet s = flow.get('liveStats') || empty;\n\n// Reset button: clear everything\nif (msg.topic === 'reset') {\n    flow.set('liveStats', { history: [], min: null, minTime: '-', max: null, maxTime: '-' });\n    flow.set('tooCloseCount', 0);\n    flow.set('stats', { total: 0, perfect: 0 });\n    msg.payload = { avg: '-', trend: 'stable', min: '-', max: '-', tooClose: 0 };\n    return msg;\n}\n\nconst d = msg.payload;\nif (d <= 0 || d > IN_GARAGE_CM) return null;   // no car in the garage: skip\n\n// keep only the last N readings\ns.history.push(d);\nif (s.history.length > N) s.history.shift();\n\n// minimum and maximum with the time they happened\nconst time = new Date().toLocaleTimeString();\nif (s.min === null || d < s.min) { s.min = d; s.minTime = time; }\nif (s.max === null || d > s.max) { s.max = d; s.maxTime = time; }\n\n// moving average\nconst avg = s.history.reduce((a, b) => a + b, 0) / s.history.length;\n\n// trend: compare the newest 5 readings with the 5 before them\nlet trend = 'stable';\nif (s.history.length >= 10) {\n    const recent = s.history.slice(-5).reduce((a, b) => a + b, 0) / 5;\n    const before = s.history.slice(-10, -5).reduce((a, b) => a + b, 0) / 5;\n    if (recent < before - 1) trend = 'approaching';        // distance is getting smaller\n    else if (recent > before + 1) trend = 'moving away';   // distance is getting bigger\n}\n\nflow.set('liveStats', s);\nmsg.payload = {\n    avg: avg.toFixed(1),\n    trend: trend,\n    min: s.min.toFixed(1) + ' cm at ' + s.minTime,\n    max: s.max.toFixed(1) + ' cm at ' + s.maxTime,\n    tooClose: flow.get('tooCloseCount') || 0\n};\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -795,13 +795,13 @@
         "templateScope": "local",
         "className": "",
         "x": 1350,
-        "y": 40,
+        "y": 60,
         "wires": [
             []
         ]
     },
     {
-        "id": "dd2cb988003a4f54",
+        "id": "7a6ad6e11311759f",
         "type": "global-config",
         "env": [],
         "modules": {
