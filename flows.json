@@ -485,7 +485,7 @@
         "label": "%",
         "format": "{{value}}",
         "min": 0,
-        "max": 10,
+        "max": "100",
         "colors": [
             "#00b500",
             "#e6e600",
@@ -801,7 +801,7 @@
         ]
     },
     {
-        "id": "7a6ad6e11311759f",
+        "id": "6c130f11a385de93",
         "type": "global-config",
         "env": [],
         "modules": {
