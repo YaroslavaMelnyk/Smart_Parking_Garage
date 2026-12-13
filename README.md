@@ -17,23 +17,7 @@ This is a parking helper for a garage. When a car drives in the sensors measure 
 3. red LED and very fast beeps - stop
 
 At the entrance there is a barrier (servo motor). You can open and close it with the IR remote or with a button on the dashboard. There is also a light sensor outside the garage. It shows if there is a day or night outside.
-Everything is sent to Node-RED. On the dashboard you can see the values and statistics and you can also change some settings of the Arduino.
-
-## Components
-
-Elegoo UNO R3, HC-SR04 distance sensor, light sensor (LDR) with a 10k resistor, IR receiver with remote, RGB LED with three 220 ohm resistors, active buzzer, SG90 servo, breadboard and wires.
-
-Inputs: distance sensor, light sensor and IR remote (we did not use the IR remote in class).
-Outputs: RGB LED, buzzer and servo.
-
-## Wiring
-
-1. RGB LED: red to pin 5, green to pin 6, blue to pin 4 (with 220 ohm resistors), long leg to GND
-2. Buzzer: + to pin 12, - to GND
-3. Distance sensor: Trig to pin 7, Echo to pin 8, VCC to 5V, GND to GND
-4. Servo: orange to pin 9, red to 5V, brown to GND
-5. IR receiver: Y to pin 2, R to 5V, G to GND
-6. Light sensor: LDR between 5V and A0, 10k resistor between A0 and GND
+It is for drivers who park in a small garage. The dashboard does not only show a number, but also if the parking was good, how many times the car was too close and if the car is moving closer or away.
 
 ## Communication
 
@@ -81,6 +65,14 @@ The zones:
 2. Statistics - Live stats (Moving average, Trend, Closest distance, Furthest distance, "Too close" events, Reset) and Parking log. The Live stats cards are made with my own HTML/CSS.
 3. Settings - Stop distance, Warning distance, Mute buzzer
 
+Why the statistics are useful:
+
+1. Moving average - the distance does not jump so much
+2. Trend - possible to see if the car is moving or stopped
+3. Closest distance - possible to see how close the car is to the wall
+4. Too close events - possible to see how many times the car was too close
+5. Parking log - possible to see if you park better
+
 Parking log: when the car stands still for 2 seconds Node-RED gives a result: PERFECT, TOO FAR or TOO CLOSE. It counts the parkings, the perfect ones and the corrections. Every parking is saved in an Excel file (parking_log.csv).
 
 \+ Alert. When the car is closer than 4 cm you get a "TOO CLOSE!" message on the dashboard.
@@ -96,12 +88,6 @@ Parking log: when the car stands still for 2 seconds Node-RED gives a result: PE
 
 You need node-red-node-serialport and node-red-dashboard.
 
-## Files
-
-1. parking_tier2.ino - final Arduino code
-2. parking_final.ino - my first version (with delay())
-3. test_1 to test_6 - small programs to test every part separately
-4. flows.json - Node-RED flow
 
 ## Sources / AI
 
